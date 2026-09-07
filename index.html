@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz: HTML, CSS, código y diseño gráfico</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, sans-serif;
+      background: #14121f
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .4)
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 0 0 8px;
+      color: #14121f
+    }
+
+    .descripcion {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 20px
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 12px 0 6px;
+      color: #333
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1.5px solid #e4e2ef;
+      border-radius: 8px;
+      font-size: 14px
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #7a5cff;
+      color: #fff;
+      margin-top: 20px
+    }
+
+    .btn:hover {
+      background: #6446e6
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .oculto {
+      display: none
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #666
+    }
+
+    .barra-progreso {
+      width: 100%;
+      height: 6px;
+      background: #eee;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px
+    }
+
+    .barra-progreso-fill {
+      height: 100%;
+      background: #7a5cff;
+      width: 0%;
+      transition: width .3s
+    }
+
+    .categoria {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1eefe;
+      color: #7a5cff;
+      margin-bottom: 14px
+    }
+
+    .timer-num {
+      font-weight: 700;
+      color: #14121f
+    }
+
+    .timer-num.urgente {
+      color: #e0424a
+    }
+
+    #pregunta-texto {
+      font-size: 17px;
+      font-weight: 600;
+      color: #14121f;
+      margin: 0 0 18px;
+      line-height: 1.4
+    }
+
+    .opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .opcion {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e4e2ef;
+      background: #fafafe;
+      font-size: 14px;
+      cursor: pointer
+    }
+
+    .opcion:hover {
+      border-color: #7a5cff
+    }
+
+    .opcion.correcta {
+      border-color: #2fb872;
+      background: #eafcf3;
+      color: #16794a;
+      font-weight: 600
+    }
+
+    .opcion.incorrecta {
+      border-color: #e0424a;
+      background: #fdecec;
+      color: #a52a2f;
+      font-weight: 600
+    }
+
+    .opcion.deshabilitada {
+      pointer-events: none;
+      opacity: .85
+    }
+
+    #feedback {
+      min-height: 20px;
+      font-size: 13px;
+      color: #666;
+      margin: 10px 0 4px
+    }
+
+    #final {
+      display: none;
+      text-align: center
+    }
+
+    .puntaje-num {
+      font-size: 48px;
+      font-weight: 800;
+      color: #7a5cff;
+      margin: 8px 0 4px
+    }
+
+    .puntaje-total {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 18px
+    }
+
+    .mensaje {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 20px;
+      line-height: 1.5
+    }
+
+    .estado-guardado {
+      padding: 12px;
+      border-radius: 10px;
+      background: #f1eefe;
+      color: #4c35ae;
+      font-size: 13px;
+      margin-bottom: 18px
+    }
+
+    .resumen-lista {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px
+    }
+
+    .resumen-item {
+      border: 1px solid #e4e2ef;
+      border-radius: 10px;
+      padding: 12px 14px
+    }
+
+    .item-correcto {
+      border-left: 4px solid #2fb872
+    }
+
+    .item-incorrecto {
+      border-left: 4px solid #e0424a
+    }
+
+    .resumen-cat {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #7a5cff
+    }
+
+    .resumen-pregunta {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #14121f;
+      margin: 4px 0 8px
+    }
+
+    .resumen-respuesta {
+      font-size: 12.5px;
+      margin: 2px 0
+    }
+
+    .dada-bien {
+      color: #16794a
+    }
+
+    .dada-mal {
+      color: #a52a2f
+    }
+
+    .correcta-texto {
+      color: #16794a;
+      font-weight: 600
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+
+    <div id="inicio">
+      <h1>¿Cuánto sabés de HTML, CSS y diseño gráfico?</h1>
+      <p class="descripcion">20 preguntas sobre código y diseño gráfico. Tenés <strong>30 segundos por
+          pregunta</strong>. Solo podrás registrar <strong>un intento por correo electrónico</strong>.</p>
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" type="text" placeholder="Escribe tu nombre completo" autocomplete="name">
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" type="email" placeholder="ejemplo@correo.com" autocomplete="email">
+      <button class="btn" id="btn-empezar">Empezar quiz</button>
+    </div>
+
+    <div id="quiz" class="oculto">
+      <div class="top-bar"><span id="contador-preguntas"></span><span>⏱ <span class="timer-num"
+            id="timer-num">30</span>s</span></div>
+      <div class="barra-progreso">
+        <div class="barra-progreso-fill" id="barra-fill"></div>
+      </div>
+      <span class="categoria" id="categoria-badge"></span>
+      <p id="pregunta-texto"></p>
+      <div class="opciones" id="opciones-cont"></div>
+      <p id="feedback"></p>
+    </div>
+
+    <div id="final">
+      <p style="font-size:14px;color:#666;margin-bottom:0">Tu puntaje</p>
+      <p class="puntaje-num" id="puntaje-final">0</p>
+      <p class="puntaje-total" id="puntaje-total-texto"></p>
+      <p class="mensaje" id="mensaje-final"></p>
+      <div class="estado-guardado" id="estado-guardado">⏳ Guardando resultado...</div>
+      <div class="resumen-lista" id="resumen-lista"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // IMPORTANTE: pega aquí la URL de tu Google Apps Script después de publicarlo.
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbx0j8yAc7DJjkX5rLmscTEC-V5ObicC_XNB0TKjeQE7QNYLbO6PpH_NYcnx7ryvNTh3lg/exec";
+
+    const preguntas = [
+      {categoria: "HTML", texto: "¿Qué etiqueta HTML se usa para insertar una imagen?", opciones: ["<image>", "<img>", "<picture>", "<src>"], correcta: 1},
+      {categoria: "HTML", texto: "¿Cuál de estas etiquetas define el título que aparece en la pestaña del navegador?", opciones: ["<head>", "<header>", "<title>", "<h1>"], correcta: 2},
+      {categoria: "CSS", texto: "¿Qué propiedad CSS controla el espacio DENTRO de un elemento, entre su borde y su contenido?", opciones: ["margin", "padding", "gap", "border"], correcta: 1},
+      {categoria: "CSS", texto: "¿Qué unidad CSS es relativa al tamaño de fuente del elemento padre?", opciones: ["px", "em", "vh", "deg"], correcta: 1},
+      {categoria: "CSS", texto: "Para centrar horizontalmente un bloque con ancho fijo, ¿qué valor de margin se usa?", opciones: ["margin: auto 0", "margin: 0 auto", "margin: center", "margin: 0 0"], correcta: 1},
+      {categoria: "Código", texto: "¿Qué significa la sigla CSS?", opciones: ["Computer Style Sheets", "Creative Style System", "Cascading Style Sheets", "Colored Structure Syntax"], correcta: 2},
+      {categoria: "Código", texto: "¿Cuál de estos NO es un lenguaje o tecnología usada para construir sitios web?", opciones: ["JavaScript", "HTML", "Photopea", "CSS"], correcta: 2},
+      {categoria: "Diseño gráfico", texto: "¿Cómo se llama el modelo de color usado para diseño destinado a pantallas (web, apps)?", opciones: ["CMYK", "RGB", "Pantone", "Escala de grises"], correcta: 1},
+      {categoria: "Diseño gráfico", texto: "En tipografía, ¿qué es el interlineado?", opciones: ["El espacio entre letras", "El grosor de una fuente", "El espacio vertical entre renglones", "El ancho de un párrafo"], correcta: 2},
+      {categoria: "Diseño gráfico", texto: "¿Qué principio organiza elementos según su importancia?", opciones: ["Contraste de color", "Jerarquía visual", "Simetría", "Repetición"], correcta: 1},
+      {categoria: "HTML", texto: "¿Qué etiqueta se usa para crear un enlace hacia otra página?", opciones: ["<link>", "<a>", "<href>", "<nav>"], correcta: 1},
+      {categoria: "CSS", texto: "¿Qué propiedad se usa para cambiar el color del TEXTO?", opciones: ["background", "color", "font-color", "text-style"], correcta: 1},
+      {categoria: "Código", texto: "¿Para qué sirve JavaScript en una página web?", opciones: ["Dar estructura", "Dar estilo", "Agregar comportamiento e interactividad", "Guardar imágenes"], correcta: 2},
+      {categoria: "Diseño gráfico", texto: "¿Qué es una retícula (grid) en diseño?", opciones: ["Un tipo de letra", "Una estructura guía para organizar contenido", "Una sombra", "Una paleta fija"], correcta: 1},
+      {categoria: "Diseño gráfico", texto: "¿Qué formato es recomendable para un logotipo con fondo transparente?", opciones: ["JPG", "PNG", "MP3", "DOCX"], correcta: 1},
+      {categoria: "HTML", texto: "¿Para qué sirve principalmente la etiqueta <div>?", opciones: ["Insertar video", "Agrupar y organizar elementos", "Crear una imagen", "Cambiar colores"], correcta: 1},
+      {categoria: "CSS", texto: "¿Qué valor se usa para activar Flexbox en display?", opciones: ["display: block", "display: grid", "display: flex", "display: center"], correcta: 2},
+      {categoria: "Código", texto: "¿Qué significa la sigla HTML?", opciones: ["HyperText Markup Language", "HighText Machine Language", "Hyper Tool Multi Language", "Home Text Markup Link"], correcta: 0},
+      {categoria: "Diseño gráfico", texto: "¿Qué es una paleta de colores?", opciones: ["Una herramienta para dibujar", "Un conjunto de colores seleccionados para un diseño", "Un tipo de tipografía", "Una técnica de impresión"], correcta: 1},
+      {categoria: "Diseño gráfico", texto: "¿Cuál es la principal diferencia entre RGB y CMYK?", opciones: ["RGB es para pantallas y CMYK para impresión", "CMYK es para pantallas y RGB para impresión", "Son exactamente iguales", "RGB solo usa dos colores"], correcta: 0}
+    ];
+
+    let indice = 0, puntaje = 0, tiempoRestante = 30, temporizador = null, respondida = false;
+    const respuestasDadas = [];
+    let alumno = {nombre: "", correo: ""};
+
+    const $ = id => document.getElementById(id);
+    $("btn-empezar").addEventListener("click", empezarQuiz);
+
+    function empezarQuiz() {
+      const nombre = $("nombre").value.trim();
+      const correo = $("correo").value.trim().toLowerCase();
+      if (nombre.length < 3) {alert("Escribe tu nombre completo."); return }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {alert("Escribe un correo electrónico válido."); return }
+      if (URL_APPS_SCRIPT.includes("PEGA_AQUI")) {alert("Falta configurar la URL de Google Apps Script."); return }
+      alumno = {nombre, correo};
+      $("btn-empezar").disabled = true;
+      $("inicio").classList.add("oculto"); $("quiz").classList.remove("oculto");
+      mostrarPregunta();
+    }
+
+    function mostrarPregunta() {
+      respondida = false;
+      const p = preguntas[indice];
+      $("contador-preguntas").textContent = `Pregunta ${indice + 1} / ${preguntas.length}`;
+      $("barra-fill").style.width = `${(indice / preguntas.length) * 100}%`;
+      $("categoria-badge").textContent = p.categoria;
+      $("pregunta-texto").textContent = p.texto;
+      $("feedback").textContent = "";
+      $("opciones-cont").innerHTML = "";
+      p.opciones.forEach((texto, i) => {
+        const b = document.createElement("button");
+        b.className = "opcion"; b.textContent = texto; b.onclick = () => responder(i);
+        $("opciones-cont").appendChild(b);
+      });
+      tiempoRestante = 30; $("timer-num").textContent = 30; $("timer-num").classList.remove("urgente");
+      clearInterval(temporizador); temporizador = setInterval(actualizarTiempo, 1000);
+    }
+
+    function actualizarTiempo() {
+      tiempoRestante--; $("timer-num").textContent = tiempoRestante;
+      if (tiempoRestante <= 10) $("timer-num").classList.add("urgente");
+      if (tiempoRestante <= 0) {clearInterval(temporizador); responder(-1)}
+    }
+
+    function responder(indiceElegido) {
+      if (respondida) return;
+      respondida = true; clearInterval(temporizador);
+      const p = preguntas[indice]; respuestasDadas.push(indiceElegido);
+      document.querySelectorAll(".opcion").forEach((b, i) => {
+        b.classList.add("deshabilitada");
+        if (i === p.correcta) b.classList.add("correcta");
+        else if (i === indiceElegido) b.classList.add("incorrecta");
+      });
+      if (indiceElegido === p.correcta) {puntaje++; $("feedback").textContent = "✅ ¡Correcto!"}
+      else if (indiceElegido === -1) $("feedback").textContent = "⏱ Se acabó el tiempo."
+      else $("feedback").textContent = "❌ Incorrecto.";
+      setTimeout(() => {indice++; indice < preguntas.length ? mostrarPregunta() : mostrarFinal()}, 1400);
+    }
+
+    function mostrarFinal() {
+      $("barra-fill").style.width = "100%"; $("quiz").classList.add("oculto"); $("final").style.display = "block";
+      $("puntaje-final").textContent = puntaje;
+      $("puntaje-total-texto").textContent = `de ${preguntas.length} puntos posibles`;
+      const total = preguntas.length;
+      $("mensaje-final").textContent = puntaje >= 18 ? "Excelente. Manejás muy bien los temas." : puntaje >= 12 ? "Buen nivel. Hay algunos conceptos para repasar." : puntaje >= 6 ? "Conviene reforzar algunos fundamentos." : "Es un buen punto de partida para seguir estudiando.";
+      renderizarResumen();
+      guardarResultado();
+    }
+
+    function renderizarResumen() {
+      $("resumen-lista").innerHTML = "";
+      preguntas.forEach((p, i) => {
+        const elegida = respuestasDadas[i], bien = elegida === p.correcta;
+        const texto = elegida === -1 || elegida === undefined ? "Sin responder" : p.opciones[elegida];
+        const item = document.createElement("div");
+        item.className = `resumen-item ${bien ? "item-correcto" : "item-incorrecto"}`;
+        item.innerHTML = `<div class="resumen-cat">${bien ? "✅" : "❌"} ${p.categoria} · Pregunta ${i + 1}</div>
+    <div class="resumen-pregunta">${p.texto}</div>
+    <div class="resumen-respuesta ${bien ? "dada-bien" : "dada-mal"}">Tu respuesta: ${texto}</div>
+    ${bien ? "" : `<div class="resumen-respuesta">Respuesta correcta: <span class="correcta-texto">${p.opciones[p.correcta]}</span></div>`}`;
+        $("resumen-lista").appendChild(item);
+      });
+    }
+
+    async function guardarResultado() {
+      const estado = $("estado-guardado");
+      const detalle = preguntas.map((p, i) => ({
+        pregunta: i + 1, categoria: p.categoria, preguntaTexto: p.texto,
+        respuestaUsuario: respuestasDadas[i] === -1 ? "Sin responder" : p.opciones[respuestasDadas[i]],
+        respuestaCorrecta: p.opciones[p.correcta],
+        correcta: respuestasDadas[i] === p.correcta
+      }));
+      const datos = {accion: "guardar", nombre: alumno.nombre, correo: alumno.correo, puntaje, total: preguntas.length, detalle};
+
+      try {
+        const respuesta = await fetch(URL_APPS_SCRIPT, {
+          method: "POST",
+          headers: {"Content-Type": "text/plain;charset=utf-8"},
+          body: JSON.stringify(datos)
+        });
+        const resultado = await respuesta.json();
+        if (resultado.status === "duplicado") {
+          estado.textContent = "⚠️ Este correo ya tiene un intento registrado.";
+          estado.style.background = "#fff1f1"; estado.style.color = "#a52a2f";
+        } else if (resultado.status === "ok") {
+          estado.textContent = "✅ Resultado guardado correctamente.";
+        } else throw new Error(resultado.mensaje || "Error");
+      } catch (error) {
+        console.error(error);
+        estado.textContent = "⚠️ No se pudo guardar el resultado. Revisa la conexión.";
+        estado.style.background = "#fff1f1"; estado.style.color = "#a52a2f";
+      }
+    }
+  </script>
+</body>
+
+</html>
