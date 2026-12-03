@@ -2,7 +2,7 @@
 <title>Mehu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Exo+2:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE everyday: a neighbourhood wing kitchen that delivers
    IDEA the checkered wax paper the wings come on: green-and-white check as the brand's quiet signature
@@ -84,6 +84,44 @@ footer{border-top:1px solid var(--line)}
 .foot img{height:44px;width:auto}
 .foot nav{display:flex;gap:18px;flex-wrap:wrap}
 .foot a{font-weight:600;color:var(--ink)}
+.plate.photo{padding:clamp(12px,2vw,20px)}
+.plate.photo img{border-radius:18px;filter:none;aspect-ratio:560/465;object-fit:cover}
+.orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.orders li{background:#111;border-radius:22px;overflow:hidden;color:#fff}
+.orders img{display:block;width:100%;height:auto}
+.orders li div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px 18px}
+.orders h3{font-size:28px}
+.amt{font-family:'Lilita One',sans-serif;font-size:34px;color:#ff8a3d;white-space:nowrap}
+.includes{margin:22px 0 34px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;background:var(--tint);border:1px solid var(--line);border-radius:22px;padding:18px 24px}
+.includes h3{font-size:24px;color:var(--orange)}
+.includes ul{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;margin:0;padding:0}
+.includes li{font-weight:600}
+.includes b{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.more{grid-template-columns:repeat(2,minmax(0,1fr))}
+.item.pic{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+.item.pic>img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;height:100%;max-height:220px}
+.item.pic .prices{grid-column:auto}
+.item.feat{background:var(--tint)}
+.sgrid img{width:100%;max-width:180px;height:auto;display:block}
+.flames{display:flex;gap:3px;justify-content:center;min-height:18px}
+.f{width:14px;height:18px;background:#ff6a10;clip-path:path('M7 0C8 4 13 6 13 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5C3.5 8 4.5 9 5.5 9 5 6 5.5 3 7 0Z')}
+.f.off{background:#6b7390}
+.sgrid small{font-weight:500;opacity:.8;font-size:14px}
+.familia{background:#151515;color:#fff}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr);gap:24px;align-items:end}
+.famtext{align-self:center}
+.famtext h2{font-size:clamp(34px,4.4vw,52px);color:var(--lime)}
+.familia .lead{color:#d9dde6}
+.fam figure{margin:0;position:relative}
+.fam img{width:100%;height:auto;display:block;border-radius:22px}
+.fam figcaption{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--lime);color:#0c1e44;font-family:'Lilita One',sans-serif;font-size:26px;padding:4px 22px;border-radius:999px}
+.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.gallery img{width:100%;height:280px;object-fit:cover;border-radius:20px;display:block}
+.box.cta .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.soc{display:inline-flex;align-items:center;min-height:48px;padding:12px 18px;border-radius:999px;border:2px solid #0c1e44;color:#0c1e44;text-decoration:none;font-weight:700}
+.soc:hover{background:#0c1e44;color:#fff}
+@media(max-width:900px){.orders{grid-template-columns:minmax(0,1fr)}.orders li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.orders li div{flex-direction:column;align-items:flex-end}.more{grid-template-columns:minmax(0,1fr)}.fam{grid-template-columns:repeat(2,minmax(0,1fr))}.famtext{grid-column:1/-1}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery img:first-child{grid-column:1/-1}}
+@media(max-width:480px){.item.pic{grid-template-columns:minmax(0,1fr)}.item.pic>img{max-height:200px;width:100%}.gallery img{height:200px}.orders li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 @media(max-width:900px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}}
 @media(max-width:760px){.nav ul{display:none}.hero{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:minmax(0,1fr)}.item.feature{grid-column:auto;grid-template-columns:minmax(0,1fr)}.steps,.visit{grid-template-columns:minmax(0,1fr)}.lead{max-width:none}}
 @media(max-width:420px){.nav .btn span{display:none}.nav .btn{padding:12px 14px}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -105,27 +143,67 @@ footer{border-top:1px solid var(--line)}
 .door .go{flex-shrink:0;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:700}
 .d-alitas{background:var(--lime);color:#0c1e44}
 .d-alitas .mark{background:#fff}
-.d-alitas .mark img{width:min(100%,420px);height:auto}
+.d-alitas .mark img{width:min(100%,340px);height:auto}
 .d-alitas .go{background:#0c1e44;color:#fff}
-.d-int{background:#140f2e;color:#f1edff}
-.d-int .mark{background:radial-gradient(circle at 50% 45%,#2b1f66 0%,#140f2e 70%)}
-.d-int .mark svg{width:min(100%,420px);height:auto}
-.d-int .info{background:#6a3fd9;color:#fff}
-.d-int .go{background:#fff;color:#4a25b5}
+.d-int{background:#fff;color:#1d1a5e}
+.d-int .mark{background:#fff}
+.d-int .mark img{width:min(100%,330px);height:auto}
+.d-int .info{background:#6b2f99;color:#fff}
+.d-int .go{background:#fff;color:#6b2f99}
 .pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:8px;vertical-align:middle;font-family:Barlow,sans-serif}
 .pfoot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));color:var(--soft);font-size:15px}
-.soon{min-height:100svh;background:#140f2e;color:#f1edff;display:grid;place-items:center;text-align:center;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:3rem;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.soon .in{max-width:620px;display:grid;justify-items:center;gap:18px}
-.soon svg{width:min(100%,380px);height:auto}
-.soon h2{font-size:clamp(36px,5vw,56px)}
-.soon p{margin:0;color:#c9c0ef;font-size:18px}
-.bar{width:min(100%,360px);height:10px;border-radius:99px;background:#2b2357;overflow:hidden}
-.bar i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#6a3fd9,#7ed321);animation:load 2.4s ease-in-out infinite alternate}
-@keyframes load{from{transform:translateX(-30%)}to{transform:translateX(190%)}}
-@media(prefers-reduced-motion:reduce){.bar i{animation:none}.door{transition:none}}
-.soon .links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.ghost{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid #6a3fd9;color:#f1edff;text-decoration:none;font-weight:700}
-.ghost:hover{background:#6a3fd9}
+.int{--ib:#1f3fc8;--ip:#6b2f99;--in:#1d1a5e;--il:light-dark(#f3f0fd,#1a1640);--isoft:light-dark(#4b4775,#bfb9e6);background:light-dark(#fff,#0f0c2a);color:light-dark(#1d1a5e,#f1edff)}
+.int h1,.int h2,.int h3{font-family:'Exo 2',Barlow,sans-serif;font-weight:700;letter-spacing:-.01em}
+.ihead{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:light-dark(#fff,#0f0c2a);border-bottom:1px solid light-dark(#e6e1f7,#2a2457)}
+.ibrand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.ibrand img{height:44px;width:auto;border-radius:8px}
+.ibrand span{font-family:'Exo 2',sans-serif;font-weight:800;font-size:22px;color:var(--ip);line-height:1}
+.ibrand small{display:block;font-size:12px;font-weight:600;letter-spacing:.18em;color:light-dark(#1d1a5e,#c9c3e6)}
+.int .nav ul a:hover{color:var(--ip)}
+.ibtn{display:inline-flex;align-items:center;gap:10px;background:var(--ip);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:48px;white-space:nowrap}
+.ibtn:hover{background:#7d3cb3}
+.ibtn svg{width:22px;height:22px}
+.ighost{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--ib);color:var(--ib);text-decoration:none;font-weight:700;white-space:nowrap}
+.ighost:hover{background:var(--ib);color:#fff}
+.ibtn:focus-visible,.ighost:focus-visible{outline:3px solid #7ed321;outline-offset:3px}
+.ihero{background:linear-gradient(160deg,#1d1a5e 0%,#2b2a8a 60%,#3a2a9c 100%);color:#fff;margin-top:0}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{margin:0 0 10px;font-weight:600;color:#c9b8ff}
+.ihero h1{font-size:clamp(42px,5.6vw,70px);line-height:1.02}
+.ihero .lead{color:#dcd6ff}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.ihero .ighost{border-color:#c9b8ff;color:#fff}
+.ihero .ighost:hover{background:#c9b8ff;color:#1d1a5e}
+.screen svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.int .sec-head p{color:var(--isoft)}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.svc{border:1px solid light-dark(#e6e1f7,#2a2457);border-radius:22px;padding:24px;background:light-dark(#fff,#151137)}
+.svc .ico{width:52px;height:52px;border-radius:14px;background:var(--il);color:var(--ib);display:grid;place-items:center;margin-bottom:14px}
+.svc .ico svg{width:28px;height:28px}
+.svc h3{font-size:24px;margin-bottom:6px}
+.svc p{margin:0;color:var(--isoft)}
+.ipack{background:var(--il)}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pack{background:light-dark(#fff,#151137);border-radius:24px;padding:28px;border:2px solid light-dark(#ddd5f7,#2a2457);display:flex;flex-direction:column;gap:6px}
+.pack h3{font-size:28px;color:var(--ip)}
+.amt{font-family:'Exo 2',sans-serif;font-weight:800;font-size:44px;margin:0;line-height:1.1}
+.pack ul{margin:8px 0 18px;padding-left:20px;color:var(--isoft)}
+.pack .ibtn{align-self:flex-start;margin-top:auto}
+.fine{margin:18px 0 0;color:var(--isoft);font-size:15px}
+.icontact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.icontact h2{font-size:clamp(34px,4.4vw,52px)}
+.icontact .lead{color:var(--isoft);max-width:40ch}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.clist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;border:1px solid light-dark(#e6e1f7,#2a2457);border-radius:18px;padding:16px 18px}
+.clist b{grid-column:1;font-size:14px;color:var(--isoft);font-weight:600}
+.clist span{grid-column:1;font-weight:700;font-size:19px;overflow-wrap:anywhere}
+.clist a{grid-column:2;grid-row:1/3}
+.ifoot{border-top:1px solid light-dark(#e6e1f7,#2a2457)}
+.ifoot img{height:48px;width:auto}
+.int .foot a{color:var(--ip)}
+@media(max-width:900px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.igrid,.packs,.icontact{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}.clist li{grid-template-columns:minmax(0,1fr)}.clist a{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+@media(max-width:420px){.ihead .ibtn span{display:none}.ihead .ibtn{padding:12px 14px}.ibrand span{font-size:19px}}
 @media(max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:300px}.ptop{flex-direction:column;align-items:flex-start;gap:4px}}
 </style>
 
@@ -134,132 +212,171 @@ footer{border-top:1px solid var(--line)}
 <div class="ptop"><h1>Mehu</h1><p>Elige a dónde quieres ir</p></div>
 <div class="doors">
 <a class="door d-alitas" href="#alitas">
-<div class="mark"><img src="logo_verde.webp" alt="Logo de Mehu Alitas" width="361" height="278"></div>
+<div class="mark"><img src="logo_alitas.webp" alt="Logo de Alitas MEHU" width="560" height="560"></div>
 <div class="info"><div><h2>Mehu Alitas</h2><p>Alitas, boneless y más, a domicilio</p></div><span class="go" aria-hidden="true">→</span></div>
 </a>
 <a class="door d-int" href="#intelligence">
-<div class="mark"><svg viewBox="0 0 420 220" role="img" aria-label="Mehu Intelligence"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 150 L70 62 L118 118 L166 62 L166 150" stroke="#9b7bff" stroke-width="14"/><path d="M70 62 L166 150 M166 62 L70 150" stroke="#7ed321" stroke-width="3" stroke-opacity=".7"/></g><g fill="#fff" stroke="#140f2e" stroke-width="3"><circle cx="70" cy="62" r="11"/><circle cx="118" cy="118" r="11" fill="#7ed321"/><circle cx="166" cy="62" r="11"/><circle cx="70" cy="150" r="11"/><circle cx="166" cy="150" r="11"/></g><text x="196" y="108" font-family="Lilita One, sans-serif" font-size="58" fill="#fff">MEHU</text><text x="198" y="146" font-family="Barlow, sans-serif" font-weight="600" font-size="27" letter-spacing="3" fill="#c9b8ff">Intelligence</text></svg></div>
-<div class="info"><div><h2>Mehu Intelligence <span class="pill">Próximamente</span></h2><p>Sitio en construcción</p></div><span class="go" aria-hidden="true">→</span></div>
+<div class="mark"><img src="logo_int.webp" alt="Logo de Mehu Intelligence" width="668" height="632"></div>
+<div class="info"><div><h2>Mehu Intelligence</h2><p>Desarrollo web, apps y soporte técnico</p></div><span class="go" aria-hidden="true">→</span></div>
 </a>
 </div>
 <div class="pfoot">© 2026 Mehu</div>
 </div>
 
-<div class="view" id="v-intelligence" hidden>
-<section class="soon">
-<div class="in">
-<svg viewBox="0 0 420 220" role="img" aria-label="Mehu Intelligence"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 150 L70 62 L118 118 L166 62 L166 150" stroke="#9b7bff" stroke-width="14"/><path d="M70 62 L166 150 M166 62 L70 150" stroke="#7ed321" stroke-width="3" stroke-opacity=".7"/></g><g fill="#fff" stroke="#140f2e" stroke-width="3"><circle cx="70" cy="62" r="11"/><circle cx="118" cy="118" r="11" fill="#7ed321"/><circle cx="166" cy="62" r="11"/><circle cx="70" cy="150" r="11"/><circle cx="166" cy="150" r="11"/></g><text x="196" y="108" font-family="Lilita One, sans-serif" font-size="58" fill="#fff">MEHU</text><text x="198" y="146" font-family="Barlow, sans-serif" font-weight="600" font-size="27" letter-spacing="3" fill="#c9b8ff">Intelligence</text></svg>
-<h2>Estamos construyendo algo nuevo</h2>
-<p>El sitio de Mehu Intelligence estará listo muy pronto.</p>
-<div class="bar" aria-hidden="true"><i></i></div>
-<div class="links"><a class="ghost" href="#inicio">← Volver al inicio</a><a class="btn" href="#alitas">Ver Mehu Alitas</a></div>
+<div class="view int" id="v-intelligence" hidden>
+<header class="ihead">
+<div class="nav">
+<a href="#intelligence" aria-label="Mehu Intelligence, arriba" class="ibrand"><img src="icon_int.webp" alt="" width="46" height="44"><span>MEHU <small>Intelligence</small></span></a>
+<ul>
+<li><a href="#inicio">← Mehu</a></li>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#paquetes">Paquetes</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+<a class="ibtn" href="https://wa.me/527224604057?text=Hola%20Mehu%20Intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span>Escríbenos</span></a>
+</div>
+</header>
+<main>
+<section class="band ihero" id="intelligence">
+<div class="wrap igrid">
+<div>
+<p class="kick">Mehu Intelligence</p>
+<h1>Digitaliza tu negocio hoy</h1>
+<p class="lead">Desarrollo web, aplicaciones móviles, software empresarial y soporte técnico. Te atendemos en sitio o de forma remota.</p>
+<div class="acts"><a class="ibtn" href="https://wa.me/527224604057?text=Hola%20Mehu%20Intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Cotiza por WhatsApp</a><a class="ighost" href="#servicios">Ver servicios</a></div>
+</div>
+<div class="screen" aria-hidden="true">
+<svg viewBox="0 0 520 380">
+<defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c63e6"/><stop offset="1" stop-color="#5a2f9e"/></linearGradient></defs>
+<rect x="20" y="30" width="400" height="290" rx="22" fill="#fff" stroke="#d9d2f5" stroke-width="2"/>
+<rect x="20" y="30" width="400" height="44" rx="22" fill="#ece8fb"/><rect x="20" y="52" width="400" height="22" fill="#ece8fb"/>
+<circle cx="50" cy="52" r="7" fill="#6b2f99"/><circle cx="74" cy="52" r="7" fill="#1f3fc8"/><circle cx="98" cy="52" r="7" fill="#c9b8ff"/>
+<rect x="48" y="98" width="200" height="22" rx="6" fill="#1d1a5e"/><rect x="48" y="132" width="150" height="12" rx="6" fill="#c9c3e6"/><rect x="48" y="154" width="170" height="12" rx="6" fill="#c9c3e6"/>
+<rect x="48" y="186" width="110" height="34" rx="17" fill="#1f3fc8"/>
+<rect x="270" y="98" width="124" height="122" rx="16" fill="url(#ig)"/><path d="M318 140l26 19-26 19Z" fill="#fff"/>
+<rect x="48" y="244" width="104" height="54" rx="12" fill="#ece8fb"/><rect x="168" y="244" width="104" height="54" rx="12" fill="#ece8fb"/><rect x="288" y="244" width="104" height="54" rx="12" fill="#ece8fb"/>
+<rect x="392" y="150" width="112" height="210" rx="20" fill="#1d1a5e"/><rect x="402" y="168" width="92" height="160" rx="10" fill="#fff"/>
+<rect x="412" y="182" width="72" height="40" rx="8" fill="url(#ig)"/><rect x="412" y="232" width="60" height="9" rx="4" fill="#c9c3e6"/><rect x="412" y="250" width="72" height="9" rx="4" fill="#c9c3e6"/><rect x="412" y="276" width="44" height="22" rx="11" fill="#1f3fc8"/>
+<rect x="436" y="340" width="24" height="5" rx="2.5" fill="#c9c3e6"/>
+</svg>
+</div>
 </div>
 </section>
+<section class="band" id="servicios">
+<div class="wrap">
+<div class="sec-head"><h2>Servicios</h2><p>Todo lo que tu negocio necesita en tecnología, en un solo lugar.</p></div>
+<ul class="svcs"><li class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 6h.01M10 6h.01"/><path d="M8 21h8"/></svg></span><h3>Sitios web</h3><p>Responsivos y dinámicos, landing pages y tiendas en línea (e-commerce).</p></li><li class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Apps móviles</h3><p>Aplicaciones para Android e iOS a la medida de tu negocio.</p></li><li class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg></span><h3>Software empresarial</h3><p>Sistemas para organizar ventas, inventarios y procesos.</p></li><li class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></svg></span><h3>Soporte técnico</h3><p>Reparación de celulares y computadoras, instalación de software, configuraciones, formateo y mantenimiento.</p></li><li class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3Z"/><path d="M9.5 20.5h5"/></svg></span><h3>Asesorías</h3><p>Ayuda y desarrollo en tareas, proyectos y trabajos de programación, informática y tecnología.</p></li><li class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 9H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span><h3>Venta de equipo</h3><p>Equipo y accesorios para teléfonos y computadoras.</p></li></ul>
+</div>
+</section>
+<section class="band ipack" id="paquetes">
+<div class="wrap">
+<div class="sec-head"><h2>Paquetes web</h2><p>Incluyen hosting y dominio.</p></div>
+<div class="packs">
+<article class="pack"><h3>Página sencilla</h3><p class="amt">$2,800</p><ul><li>Hasta 3 secciones</li><li>Hosting y dominio</li></ul><a class="ibtn" href="https://wa.me/527224604057?text=Hola%20Mehu%20Intelligence%2C%20me%20interesa%20la%20p%C3%A1gina%20sencilla">Me interesa</a></article>
+<article class="pack"><h3>Landing page</h3><p class="amt">$2,000</p><ul><li>Diseño responsivo</li><li>Sección de contacto</li><li>Redes sociales</li><li>SEO básico</li><li>Hosting y dominio</li></ul><a class="ibtn" href="https://wa.me/527224604057?text=Hola%20Mehu%20Intelligence%2C%20me%20interesa%20la%20landing%20page">Me interesa</a></article>
+</div>
+<p class="fine">Precios en pesos mexicanos. Apps, software y tiendas en línea se cotizan según el proyecto.</p>
+</div>
+</section>
+<section class="band" id="contacto">
+<div class="wrap icontact">
+<div><h2>Contáctanos</h2><p class="lead">Cuéntanos tu proyecto o tu falla y te respondemos con una cotización. Servicio en sitio o remoto.</p></div>
+<ul class="clist">
+<li><b>WhatsApp</b><span>722 460 4057</span><a class="ibtn" href="https://wa.me/527224604057?text=Hola%20Mehu%20Intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Escribir</a></li>
+<li><b>Correo</b><span>mehuintelligence@gmail.com</span><a class="ighost" href="mailto:mehuintelligence@gmail.com">Enviar correo</a></li>
+<li><b>Facebook</b><span>MEHUintelligence</span><a class="ighost" href="https://www.facebook.com/MEHUintelligence/">Ver página</a></li>
+<li><b>Instagram</b><span>@mehuintelligence</span><a class="ighost" href="https://www.instagram.com/mehuintelligence/">Ver perfil</a></li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="band ifoot" style="padding-block:28px">
+<div class="wrap foot"><img src="logo_int.webp" alt="Mehu Intelligence" width="58" height="55"><span>© 2026 Mehu Intelligence · En sitio o remoto · <a href="https://www.facebook.com/MEHUintelligence/">Facebook</a> · <a href="https://www.instagram.com/mehuintelligence/">Instagram</a></span><a href="#inicio">Volver a Mehu</a></div>
+</footer>
 </div>
 
 <div class="view" id="v-alitas" hidden>
 <header>
 <div class="nav">
-<a href="#alitas" aria-label="Mehu Alitas, arriba"><img src="logo_verde.webp" alt="Alitas MEHU" width="68" height="52"></a>
+<a href="#alitas" aria-label="Alitas MEHU, arriba"><img src="logo_alitas.webp" alt="Alitas MEHU" width="52" height="52"></a>
 <ul>
 <li><a href="#inicio">← Mehu</a></li>
-<li><a href="#menu">Menú</a></li>
+<li><a href="#menu">Órdenes</a></li>
 <li><a href="#salsas">Salsas</a></li>
-<li><a href="#pedir">Cómo pedir</a></li>
+<li><a href="#familia">Familia</a></li>
 <li><a href="#horario">Horario</a></li>
 </ul>
-<a class="btn" href="https://wa.me/527224604057?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20Alitas%20MEHU"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span>Pedir por WhatsApp</span></a>
+<a class="btn" href="https://wa.me/527224604057?text=Hola%20Alitas%20MEHU"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span>Pedir por WhatsApp</span></a>
 </div>
 <div class="check" aria-hidden="true"></div>
 </header>
-
 <main>
 <section class="band" id="alitas">
 <div class="wrap hero">
 <div>
 <h1>Crujientes, jugosas <span>y llenas de sabor</span></h1>
 <p class="lead">Alitas, boneless, salchipulpos y salchitacos con seis salsas de la casa. Te los llevamos calientitos hasta tu puerta.</p>
-<a class="btn" href="https://wa.me/527224604057?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20Alitas%20MEHU"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Pedir por WhatsApp</a>
-<div class="facts">
-<div><b>Pedidos</b>722 460 4057</div>
-<div><b>Entrega</b>Sólo a domicilio</div>
-<div><b>Desde</b>$75 la orden</div>
+<a class="btn" href="https://wa.me/527224604057?text=Hola%20Alitas%20MEHU"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Pedir por WhatsApp</a>
+<div class="facts"><div><b>Pedidos</b>722 460 4057</div><div><b>Entrega</b>Sólo a domicilio</div><div><b>Desde</b>$75 la orden</div></div>
 </div>
-</div>
-<div class="plate">
-<img src="alitas_cut.webp" alt="Orden de alitas bañadas en salsa con pepino, jícama y aderezo sobre papel de cuadros verdes" width="469" height="248">
-<div class="tag">6 piezas <strong>$75</strong></div>
+<div class="plate photo">
+<img src="p_tray.webp" alt="Orden de alitas bañadas en salsa con jícama, pepino y aderezo" width="560" height="465">
+<div class="tag">12 piezas <strong>$135</strong></div>
 </div>
 </div>
 </section>
 
 <section class="band" id="menu">
 <div class="wrap">
-<div class="sec-head">
-<h2>Menú</h2>
-<p>Alitas y boneless incluyen pepino, jícama y un aderezo a elegir. Combina 2 o 3 salsas en tu orden.</p>
-</div>
-<div class="menu">
-<article class="item feature">
-<div>
-<h3>Alitas</h3>
-<p>Fritas al momento y bañadas en la salsa que elijas.</p>
-<ul class="prices">
-<li><span>6 piezas</span><span>$75</span></li>
-<li><span>9 piezas</span><span>$105</span></li>
-<li><span>12 piezas</span><span>$135</span></li>
+<div class="sec-head"><h2>Nuestras órdenes</h2><p>Elige tu orden de alitas y combina 2 o 3 salsas.</p></div>
+<ul class="orders">
+<li><img src="o6.webp" alt="Canasta con 6 alitas" width="400" height="187"><div><h3>6 alitas</h3><span class="amt">$75</span></div></li>
+<li><img src="o9.webp" alt="Canasta con 9 alitas" width="405" height="187"><div><h3>9 alitas</h3><span class="amt">$105</span></div></li>
+<li><img src="o12.webp" alt="Canasta con 12 alitas" width="410" height="187"><div><h3>12 alitas</h3><span class="amt">$135</span></div></li>
 </ul>
+<div class="includes">
+<h3>Incluye tu orden</h3>
+<ul><li><b>Aderezo</b>Ranch o César</li><li><b>Verdura</b>Pepino con jícama</li><li><b>Salsas</b>Combina 2 o 3</li></ul>
 </div>
-<img src="alitas_cut.webp" alt="Alitas con salsa, pepino y jícama" width="469" height="248">
-</article>
-<article class="item feature">
-<div>
-<h3>Boneless</h3>
-<p>Pechuga empanizada sin hueso, igual de crujiente.</p>
-<ul class="prices">
-<li><span>Chico</span><span>$75</span></li>
-<li><span>Grande</span><span>$120</span></li>
-</ul>
-</div>
-<img src="boneless_cut.webp" alt="Boneless con salsa, pepino, jícama y aderezo" width="451" height="224">
-</article>
-<article class="item">
-<div><h3>Salchipulpos</h3><p>Con catsup, salsa, queso o crema al gusto.</p></div>
-<ul class="prices"><li><span>Chico</span><span>$45</span></li><li><span>Grande</span><span>$60</span></li></ul>
-</article>
-<article class="item">
-<div><h3>Salchitacos</h3><p>Con catsup, salsa, queso o crema al gusto.</p></div>
-<ul class="prices"><li><span>Chico</span><span>$45</span></li><li><span>Grande</span><span>$60</span></li></ul>
-</article>
-<article class="item" style="grid-column:1/-1">
-<div><h3>Paquete especial</h3><p>6 alitas + 6 boneless, con hasta 4 salsas.</p></div>
-<ul class="prices"><li><span>12 piezas en total</span><span>$100</span></li></ul>
-</article>
-</div>
-<div class="incl" aria-label="Incluye">
-<span>Pepino y jícama</span><span>Aderezo Ranch o César</span><span>Combina 2 o 3 salsas</span>
+<div class="menu more">
+<article class="item pic"><img src="boneless_cut.webp" alt="Boneless con salsa, pepino, jícama y aderezo" width="451" height="224"><div><h3>Boneless</h3><p>Incluyen pepino, jícama y aderezo.</p><ul class="prices"><li><span>Chico</span><span>$75</span></li><li><span>Grande</span><span>$120</span></li></ul></div></article>
+<article class="item pic"><img src="p_pulpos.webp" alt="Salchipulpos con queso y crema" width="520" height="242"><div><h3>Salchipulpos</h3><p>Con catsup, salsa, queso o crema al gusto.</p><ul class="prices"><li><span>Chico</span><span>$45</span></li><li><span>Grande</span><span>$60</span></li></ul></div></article>
+<article class="item pic"><img src="p_tacos.webp" alt="Salchitacos con aderezo y salsa" width="340" height="345"><div><h3>Salchitacos</h3><p>Con catsup, salsa, queso o crema al gusto.</p><ul class="prices"><li><span>Chico</span><span>$45</span></li><li><span>Grande</span><span>$60</span></li></ul></div></article>
+<article class="item pic feat"><img src="p_mix.webp" alt="Orden de alitas y boneless" width="420" height="355"><div><h3>Paquete especial</h3><p>6 alitas + 6 boneless, con hasta 4 salsas.</p><ul class="prices"><li><span>12 piezas</span><span>$100</span></li></ul></div></article>
 </div>
 </div>
 </section>
 
 <section class="band salsas" id="salsas">
 <div class="wrap">
-<div class="sec-head">
-<h2>Nuestras salsas</h2>
-<p>De la más suave a la que hace llorar. Pide mitad y mitad si no te decides.</p>
-</div>
-<ul class="sgrid">
-<li><span class="dip"><i style="--c:#c9711f"></i></span>BBQ<span class="heat">Sin picor</span></li>
-<li><span class="dip"><i style="--c:#ef6a1c"></i></span>Agridulce<span class="heat">Sin picor</span></li>
-<li><span class="dip"><i style="--c:#5f9a2a"></i></span>Jalapeño<span class="heat">Picor bajo</span></li>
-<li><span class="dip"><i style="--c:#d42a1e"></i></span>Picante<span class="heat">Picor medio</span></li>
-<li><span class="dip"><i style="--c:#f59a12"></i></span>Mango habanero<span class="heat">Picor alto</span></li>
-<li><span class="dip"><i style="--c:#8e0c12"></i></span>Diabla<span class="heat">Para valientes</span></li>
-</ul>
+<div class="sec-head"><h2>Nuestras salsas</h2><p>De la que no pica a la que hace llorar. Combina 2 o 3 en tu orden.</p></div>
+<ul class="sgrid"><li><img src="s_diabla.webp" alt="Salsa Diabla" width="300" height="185"><b>Diabla</b><span class="flames" aria-label="Muy picante"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><small>Muy picante</small></li><li><img src="s_habanero.webp" alt="Salsa Habanero" width="300" height="185"><b>Habanero</b><span class="flames" aria-label="Picante"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><small>Picante</small></li><li><img src="s_picante.webp" alt="Salsa Picante" width="300" height="185"><b>Picante</b><span class="flames" aria-label="Medio"><i class="f"></i><i class="f"></i><i class="f"></i></span><small>Medio</small></li><li><img src="s_jalapeno.webp" alt="Salsa Jalapeño" width="300" height="185"><b>Jalapeño</b><span class="flames" aria-label="Suave"><i class="f"></i><i class="f"></i></span><small>Suave</small></li><li><img src="s_bbq.webp" alt="Salsa BBQ" width="300" height="185"><b>BBQ</b><span class="flames" aria-label="Sin picor"><i class="f off"></i></span><small>Sin picor</small></li><li><img src="s_agridulce.webp" alt="Salsa Agridulce" width="300" height="185"><b>Agridulce</b><span class="flames" aria-label="Sin picor"><i class="f off"></i></span><small>Sin picor</small></li></ul>
 </div>
 </section>
 
-<section class="band" id="pedir">
+<section class="band familia" id="familia">
+<div class="wrap fam">
+<div class="famtext">
+<h2>La familia MEHU</h2>
+<p class="lead">Les presentamos a nuestras primeras mascotas, que ya se unieron a la familia MEHU.</p>
+</div>
+<figure><img src="m_nina.webp" alt="Nina, gatita calicó con mandil de Alitas MEHU, guiñando el ojo" width="560" height="533"><figcaption>Nina</figcaption></figure>
+<figure><img src="m_tuffy.webp" alt="Tuffy, gato gris con mandil de Alitas MEHU, sosteniendo un plato de alitas" width="654" height="558"><figcaption>Tuffy</figcaption></figure>
+</div>
+</section>
+
+<section class="band" id="gracias">
+<div class="wrap">
+<div class="sec-head"><h2>¡Gracias por su preferencia!</h2><p>Seguimos creciendo gracias a ustedes. Así llegan sus pedidos.</p></div>
+<div class="gallery">
+<img src="p_tray2.webp" alt="Orden de alitas con jícama, pepino y aderezo" width="550" height="377">
+<img src="p_mix.webp" alt="Alitas en salsa con pepino y aderezo" width="420" height="355">
+<img src="p_pulpos.webp" alt="Salchipulpos con queso y crema" width="520" height="242">
+</div>
+</div>
+</section>
+
+<section class="band" id="pedir" style="padding-top:0">
 <div class="wrap">
 <div class="sec-head"><h2>Cómo pedir</h2></div>
 <ol class="steps">
@@ -284,34 +401,29 @@ footer{border-top:1px solid var(--line)}
 <h3>Haz tu pedido</h3>
 <span>Por WhatsApp</span>
 <span class="phone">722 460 4057</span>
-<a class="btn" href="https://wa.me/527224604057?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20Alitas%20MEHU">Abrir WhatsApp</a>
+<div class="acts"><a class="btn" href="https://wa.me/527224604057?text=Hola%20Alitas%20MEHU">Abrir WhatsApp</a><a class="soc" href="https://www.facebook.com/share/1HZpj3K61E/">Facebook</a><a class="soc" href="https://www.instagram.com/alitasmehu/">Instagram</a></div>
 </div>
 </div>
 </section>
 </main>
-
 <footer class="band" style="padding-block:28px">
 <div class="wrap foot">
-<img src="logo_verde.webp" alt="Alitas MEHU" width="57" height="44">
-<nav>
-<a href="https://www.facebook.com/share/1HZpj3K61E/">Facebook</a>
-<span>Instagram: Alitas MEHU</span>
-<span>WhatsApp: 722 460 4057</span>
-</nav>
+<img src="logo_alitas.webp" alt="Alitas MEHU" width="44" height="44">
+<nav><a href="https://www.facebook.com/share/1HZpj3K61E/">Facebook</a><a href="https://www.instagram.com/alitasmehu/">Instagram</a><span>WhatsApp: 722 460 4057</span></nav>
 <span>© 2026 Alitas MEHU · Servicio a domicilio</span>
 </div>
 </footer>
 </div>
 <script>{
 const views={inicio:document.getElementById('v-inicio'),intelligence:document.getElementById('v-intelligence'),alitas:document.getElementById('v-alitas')};
+const names={inicio:'Mehu',intelligence:'Mehu Intelligence',alitas:'Alitas MEHU'};
 function route(){
   const h=(location.hash||'').slice(1);
-  let v='alitas';
-  if(h===''||h==='inicio')v='inicio';
-  else if(h==='intelligence')v='intelligence';
+  let v='inicio',t=null;
+  if(h&&h!=='inicio'){t=document.getElementById(h);const box=t&&t.closest('.view');v=box?box.id.slice(2):'inicio'}
   Object.keys(views).forEach(k=>{views[k].hidden=(k!==v)});
-  document.title=v==='alitas'?'Mehu Alitas':v==='intelligence'?'Mehu Intelligence':'Mehu';
-  if(v==='alitas'&&h!=='alitas'){const t=document.getElementById(h);if(t){t.scrollIntoView();return}}
+  document.title=names[v];
+  if(t&&h!==v){t.scrollIntoView();return}
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
